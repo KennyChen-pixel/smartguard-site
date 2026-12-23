@@ -1,79 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import SectionHead from '../components/SectionHead.astro';
-import PreventionTimeline from '../components/PreventionTimeline.astro';
-import SignalChart from '../components/SignalChart.astro';
-import CtaBand from '../components/CtaBand.astro';
-import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import Doors from '../components/Doors.astro';
 import tech from '../../content/technology.json';
-import { isTodo } from '../lib/text';
 ---
 <BaseLayout title={tech.seo.title} description={tech.seo.description}>
-  <PageHeader eyebrow={tech.eyebrow} title={tech.title} body={tech.body} />
-
-  <section class="section">
-    <div class="container two">
-      <div>
-        <div data-reveal>
-          <p class="eyebrow">DISTANCE SENSING</p>
-          <h2 class="h2">{tech.comparison.title}<br /><span class="hl">{tech.comparison.highlight}</span></h2>
-        </div>
-        <ul class="points">
-          {tech.comparison.points.map((p, i) => (
-            <li data-reveal style={`--d:${i * 0.1}s`}>
-              <span class="pi"><Icon name={p.icon} size={22} /></span>
-              <span>{p.text}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <PreventionTimeline />
-    </div>
-  </section>
-
-  <section class="section paper-grid chart-sec">
-    <div class="container">
-      <div class="chart-wrap" data-reveal>
-        <SignalChart />
-      </div>
-    </div>
-  </section>
-
+  <PageHead title={tech.title} body={tech.body} />
+  <section class="sec"><div class="wrap"><h2>{tech.comparison.title}<br />{tech.comparison.highlight}</h2>
+<div class="duo"><div class="ln" id="us"><h3>SmartGuard</h3><svg class="stl" viewBox="0 0 104 104"><circle cx="52" cy="56" r="48" fill="#d9c3a0"/><circle cx="52" cy="50" r="48" fill="#c0504a"/><circle cx="52" cy="50" r="38" fill="none" stroke="#e58a7d" stroke-width="4"/></svg><div class="sl"><div class="bm"></div><svg viewBox="0 0 44 112"><use href="#slip"/></svg><svg viewBox="0 0 44 112"><use href="#slip" transform="matrix(-1 0 0 1 44 0)"/></svg></div><p class="msg"></p></div><div class="ln" id="them"><h3>傳統 IMU</h3><svg class="stl" viewBox="0 0 104 104"><circle cx="52" cy="56" r="48" fill="#d9c3a0"/><circle cx="52" cy="50" r="48" fill="#c0504a"/><circle cx="52" cy="50" r="38" fill="none" stroke="#e58a7d" stroke-width="4"/></svg><div class="sl"><svg viewBox="0 0 44 112"><use href="#slip0"/></svg><svg viewBox="0 0 44 112"><use href="#slip0" transform="matrix(-1 0 0 1 44 0)"/></svg></div><p class="msg"></p></div></div>
+<div class="rng"><button class="btn" type="button" id="play">播放</button><label for="rng" class="sr">拖曳，讓長輩往前走</label><input id="rng" type="range" min="0" max="100" value="0" autocomplete="off"></div><p class="note">拖曳滑桿，比較兩種方式的提醒時機。情境示意，非實測數據。</p>
+  </div></section>
+  <section class="sec leaf"><div class="wrap two"><h2>從事後通報<br />到事前防護</h2><ul class="pts">{tech.comparison.points.map((p) => <li>{p.text}</li>)}</ul></div></section>
   {tech.flow.show && (
-  <section class="section paper-grid">
-    <div class="container">
-      <SectionHead eyebrow={tech.flow.eyebrow} title={tech.flow.title} />
-      <ol class="flow">
-        {tech.flow.steps.map((s, i) => (
-          <li class:list={['card', 'lift', { todo: isTodo(s.title) || isTodo(s.text) }]} data-reveal style={`--d:${i * 0.1}s`}>
-            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+    <section class="sec"><div class="wrap"><h2>{tech.flow.title}</h2><ul class="tiles feat">{tech.flow.steps.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul></div></section>
   )}
-
-  <CtaBand />
+  <Doors />
 </BaseLayout>
-
-<style>
-  .two { display: grid; gap: clamp(40px, 6vw, 80px); align-items: center; }
-  @media (min-width: 960px) { .two { grid-template-columns: 1fr 1.1fr; } }
-  .hl { background: linear-gradient(120deg, #0d6a86, #1b6f5b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .points { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 20px; }
-  .points li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; color: var(--ink); font-size: 1.05rem; }
-  .pi { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, rgba(79, 192, 225, 0.14), rgba(102, 194, 174, 0.14)); border: 1px solid rgba(79, 192, 225, 0.4); color: var(--cyan-ink); }
-  .chart-sec { overflow: hidden; }
-  .chart-sec::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50vw 50vh at 50% 0%, rgba(79, 192, 225, 0.12), transparent 70%); }
-  .chart-wrap { position: relative; max-width: 980px; margin-inline: auto; }
-  .flow { list-style: none; padding: 0; margin-top: var(--space-block); display: grid; gap: 18px; counter-reset: s; }
-  @media (min-width: 800px) { .flow { grid-template-columns: repeat(3, 1fr); } }
-  .flow li { padding: 30px; }
-  .n { font-size: 0.85rem; letter-spacing: 0.14em; color: var(--cyan-ink); }
-  .flow h3 { margin-top: 14px; font-size: var(--fs-h3); }
-  .flow p { margin-top: 8px; }
-</style>
+<script>
+  import '../scripts/compare.js';
+</script>

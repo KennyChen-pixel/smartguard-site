@@ -9,8 +9,8 @@
   "lede": "專為長者設計的穿戴式跌倒預防裝置，以獨家距離感測技術即時偵測環境風險，在跌倒發生「之前」就築起防線。",
   "cta": { "label": "預約產品展示", "href": "/contact?type=產品諮詢" },
   "heroImage": {
-    "image": "product-slipper-cutout.png",
-    "alt": "SmartGuard 智慧主動式防跌偵測系統：感測模組內嵌於拖鞋鞋面的一體化設計"
+    "image": "product-shoe-module.png",
+    "alt": "SmartGuard 智慧主動式防跌偵測系統：感測模組以束帶固定於鞋面"
   },
   "features": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "title": "智慧步態分析",
-      "description": "持續分析步態數據並優化偵測演算法，讓預警更貼近每位長輩的行走習慣；個人化分析功能持續研發中。",
+      "description": "持續分析步態數據並優化偵測演算法，讓預警更貼近每位長輩的行走習慣。",
       "icon": "Cpu"
     }
   ]

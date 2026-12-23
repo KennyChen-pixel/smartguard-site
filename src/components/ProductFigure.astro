@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets';
+import product from '../../content/product.json';
+import { getImage } from '../lib/images';
+const { heroImage } = product;
+---
+<figure class="shoe"><Image src={getImage(heroImage.image)} alt={heroImage.alt} widths={[400, 640, 1043]} sizes="(max-width: 759px) 90vw, 600px" /></figure>
