@@ -1,0 +1,12 @@
+---
+// 每頁底部：三扇門，依身分前往登記或已預填的聯絡表單
+import home from '../../content/home.json';
+const colors = ['#fbe3c0', '#c5ebf6', '#c6ecdf'];
+---
+<section class="doors"><div class="wrap"><h2>{home.cta.title}</h2><p>{home.cta.body}</p><ul>
+  {home.audience.items.map((d, i) => (
+    <li><a style={`--d:${colors[i % 3]}`} href={d.href} target={d.external ? '_blank' : undefined} rel={d.external ? 'noopener noreferrer' : undefined}>
+      <h3>{d.label}</h3><span>{d.text}</span><u>{d.action}{d.external && <span class="sr">（另開新視窗）</span>}</u>
+    </a></li>
+  ))}
+</ul></div></section>

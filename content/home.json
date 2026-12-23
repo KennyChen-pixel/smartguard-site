@@ -6,18 +6,37 @@
   },
   "hero": {
     "eyebrow": "SMARTGUARD · AI 驅動主動防跌技術",
-    "title": "智慧感測，主動守護",
+    "_title說明": "以空格分成兩行顯示",
+    "title": "智慧感測 主動守護",
     "subtitle": "重新定義銀髮安全新標準",
     "lede": "專為長者設計的穿戴式跌倒預防裝置，以獨家距離感測技術即時偵測環境風險，在跌倒發生「之前」就築起防線。",
     "ctaPrimary": { "label": "搶先體驗登記", "href": "https://forms.gle/dvjrjvYnjAk8rwUi8", "external": true },
-    "ctaSecondary": { "label": "了解核心技術", "href": "/technology" }
+    "ctaSecondary": { "label": "了解核心技術", "href": "/technology" },
+    "scrollHint": "往下滑動，看 SmartGuard 如何運作"
   },
   "trust": [
+    { "value": "金獎", "label": "2026 全國大專院校智慧健康產業創新創業競賽" },
     { "value": "U-start 績優", "label": "教育部 U-start 創新創業計畫", "source": "115 年第二階段績優團隊" },
     { "value": "gSIC 銀獎", "label": "全球學生復健工程與輔助科技創新競賽", "source": "2026 臺灣選拔賽" },
-    { "value": "M656911", "label": "中華民國新型專利" },
-    { "value": "92%", "label": "受測長者行走安心感提升", "source": "資料來源：高雄市鼓山區日照中心訪談" }
+    { "value": "M656911", "label": "中華民國新型專利" }
   ],
+  "trustTitle": "榮譽與實證",
+  "walk": {
+    "_說明": "首頁夜間行走動畫的狀態文字。只呈現提醒的先後順序，不放未公開的數值。標題與內文取自 product.json 的 features 與 technology.json。",
+    "scan": "持續感測前方距離",
+    "alert": "主動提醒：",
+    "passed": "碰到之前已經提醒",
+    "arrived": "安全抵達",
+    "obstacles": ["前方有矮凳", "前方有紙箱", "前方有門檻"]
+  },
+  "audience": {
+    "_說明": "每頁底部的三扇門。href 可帶 type 與 role，會自動預填聯絡表單（role 可用值見 contact.json）。",
+    "items": [
+      { "label": "家中長輩", "text": "登記搶先體驗，試用與上市時優先通知。", "action": "搶先體驗登記", "href": "https://forms.gle/dvjrjvYnjAk8rwUi8", "external": true },
+      { "label": "照護機構", "text": "安排現場展示，讓照護團隊實際看過再評估。", "action": "預約產品展示", "href": "/contact?type=產品諮詢&role=照護機構" },
+      { "label": "通路、合作或媒體", "text": "洽談通路與研發合作，或安排採訪。", "action": "合作洽談", "href": "/contact?type=商務合作&role=通路或合作夥伴" }
+    ]
+  },
   "techIntro": {
     "eyebrow": "CORE TECHNOLOGY",
     "title": "核心技術與產品特點",
@@ -30,11 +49,6 @@
   "cta": {
     "eyebrow": "CONTACT",
     "title": "商務合作與產品諮詢",
-    "body": "無論您是照護機構、通路夥伴或關心家中長輩的家屬，歡迎與我們聯繫，我們將於三個工作天內回覆。",
-    "buttons": [
-      { "label": "預約產品展示", "href": "/contact?type=產品諮詢", "style": "primary" },
-      { "label": "合作洽談", "href": "/contact?type=商務合作", "style": "ghost" },
-      { "label": "聯絡我們", "href": "/contact", "style": "link" }
-    ]
+    "body": "無論您是照護機構、通路夥伴或關心家中長輩的家屬，歡迎與我們聯繫，我們將於三個工作天內回覆。"
   }
 }

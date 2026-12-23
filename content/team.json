@@ -30,12 +30,6 @@
       "name": "蕭喻心 Aysel",
       "role": "Founder & CEO ｜ 執行長",
       "photo": "team-hsiao-yu-hsin.jpg"
-    },
-    {
-      "name": "范哲銓",
-      "role": "COO ｜ 營運長",
-      "photo": "",
-      "_待補": "TODO：個人照片（放入 src/assets/images/ 後填入檔名，建議直式 4:5）"
     }
   ],
   "showPartners": false,

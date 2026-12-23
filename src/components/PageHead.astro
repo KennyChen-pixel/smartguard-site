@@ -1,0 +1,13 @@
+---
+// 內頁頁首：標題＋走進來的拖鞋。title 以 | 分行；body 支援 **粗體**
+import { richText } from '../lib/text';
+interface Props { title: string; body?: string }
+const { title, body } = Astro.props;
+const lines = title.split('|');
+---
+<section class="ph"><div class="wrap">
+  <h1>{lines.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</h1>
+  {body && <p set:html={richText(body)} />}
+  <slot />
+</div>
+<div class="line" aria-hidden="true"><div class="pair"><svg viewBox="0 0 44 112"><use href="#slip" transform="matrix(-1 0 0 1 44 0)"/></svg><svg viewBox="0 0 44 112"><use href="#slip"/></svg></div></div></section>
